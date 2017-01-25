@@ -268,7 +268,11 @@ At this point I am going to stop and let you explore the entire event lifecycle.
 
 Needless to say the DOM event system across all browsers is powerful and is used for every `'click'`, `'keydown'`, `'mousemove'`, etc. event handled by the browser. By using `CustomEvent` anyone can do all communication in your program while ensuring high performance, a natural tree-structured prioritization, and separation of concerns.
 
-# MVC / MV*
+# Conclusion
+
+Numerous problems of program communication are solved elegantly in the tree structure provided by the DOM.
+
+In Part 2, we will discuss why Ringa has chosen to adopt using this event dispatching system for all of its communication.
 
 
 
