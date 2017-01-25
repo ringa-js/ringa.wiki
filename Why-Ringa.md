@@ -11,6 +11,8 @@ For every architectural decision, we asked the following questions:
 
 Following these questions we went back to the drawing board and put on our computer scientist caps.
 
+*Note: The following requires a basic understanding of Javascript, Object-oriented programming, and a very basic understanding of nodes, trees, graphs, and algorithms.*
+
 # Problem: Program Communication
 
 Over the lifecycle of any new framework new patterns evolve in how components can communicate to each other. Like cells evolving into multicellular organisms and multicellular organisms evolving into animals so each framework tends to repeat history.
