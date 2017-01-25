@@ -1,16 +1,23 @@
 # Getting Started
 
-Ringa is a developer-experience centered framework. This means that whenever something was architected, there were three questions:
+Ringa is a developer-experience centered framework designed to scale. For everything, we consider three questions:
 
-Question 1) What is the problem we are trying to solve?
-Question 2) What would be the most enjoyable code to write to solve it?
-Question 3) How is this going to scale?
+* Question 1) What is the problem?
+* Question 2) What would be the most enjoyable code to write to solve it?
+* Question 3) Is this going to scale?
+* Question 4) What is the most debuggable code for the next developer?
 
-Step 2 is often missed in frameworks and Step 3 is normally not considered until scale actually become a problem! This is why frameworks like Redux are consistently needing new extensions and plugins built (e.g. Thunk).
+Step 2 employs writing 'target code' or the type of code I wish I could write to solve the problem before any code writing begins. Unfortunately, Step 3 is normally not considered until scale actually become a problem! Sometimes, this explains why frameworks like Redux are consistently needing new extensions and plugins built (e.g. Thunk). While the smaller codebases like Redux can boast about being only 2kb, the number of extensions you might need to add and the added complexity of needing to mix and match them and each one changing over time can make things difficult to maintain and bloat your code.
+
+Our approach to Ringa is different. We went back to the drawing board and our goal is to hopefully solve the majority of the problems from the beginning.
+
+Here is the entire thought process behind Ringa and why it will work for you.
 
 # Problem: Program Communication
 
-Let's start super simple.
+Over the lifecycle of any new framework new patterns evolve in how components can communicate to each other. Like cells evolving into multicellular organisms and multicellular organisms evolving into animals so each framework tends to repeat history.
+
+We took a step back and decided to learn from the past. And we started with the basics of component communication.
 
 ## Approach 1: Components have lots of private conversations about everything
 
@@ -19,11 +26,13 @@ Applications need component communication. Due to the way CPUs work and the way 
     // Inside component2
     component1.doSomething()
 
-Unfortunately, this means that we need to have access to `component1`. This means that in order to tell `component1` what to do, `component2` has to know about `component1`. The problem with this becomes obvious once an application starts to scale. What if someone changes how `component1` works? What if we need to reorganize the view? Refactoring becomes a nightmare when the structure of the application or interfaces between the components change.
+Unfortunately, this means that `component2` needs access to `component1`. In order to tell `component1` what to do, `component2` has to know about `component1`. As the program grows, the program becomes brittle. Changing one thing requires changing a ton of code. Bugs pop up everywhere. What if someone changes how `component1` works? What if we need to reorganize the view? Refactoring becomes a nightmare when the structure of the application or interfaces between the components change.
 
-## Approach 2: Components yell at eachother and hope the right guy gets the message
+Clearly we need a better way.
 
-This approach generally involves a single event bus, like this:
+## Approach 2: Components yell at everyone and hope the right guy gets the message
+
+Let's invent some form of an event bus, like this:
 
     eventBus.register(component1)
     eventBus.register(component2)
@@ -36,7 +45,7 @@ Every component registered with the event bus gets every message. And each compo
 
 Once again, the downside is performance at scale. For example, a DOM might have upwards of thousands of elements. If each emitted event (like `'mousemove'`) has to be handled by every other DOM node in the DOM tree, then this means we have to do at least 10,000 operations for every event. This is slow.
 
-## Approach 2: Components subscribe to get the notifications they want
+## Approach 3: Components subscribe to get the notifications they want
 
     eventBus.on('someMessage', component1.handleSomeMessage)
     eventBus.on('someMessage', component2.handleSomeMessage)
@@ -55,9 +64,9 @@ There is one big problem with this approach. What if component2 needs to get the
     ...
     eventBus.emit('someMessage')
     
-Now in this case, component2 has a priority of 1 and the eventBus can intelligently hand the message to that component first.
+Now in this case, `component2` has a priority of 1 for `'someMessage'` and the `eventBus` can intelligently hand the message to that component first even though `component`` asked for the message first.
 
-What if `component2` handles the message and decides the message needs to be cancelled so nobody else can hear it?
+But what if `component2` handles the message and decides the message needs to be cancelled so nobody else can hear it?
 
 ## Approach 4: Components subscribe with priority and ability to cancel
 
@@ -70,9 +79,11 @@ What if `component2` handles the message and decides the message needs to be can
     ...
     eventBus.emit(new Event('someMessage'))
 
-Now component1 does not get the message!
+Excellent, now `component1` does not get the message.
 
-But now we have a bigger problem. What if some rogue developer decides they just want to get all priority for all messages? They could just pass in a super high priority for everything and screw everyone over. In addition, we still have the problem that how is `component2` supposed to know what `component1`'s priority is?
+Unfortunately, now we have a bigger problem. What if some rogue developer decides they just want to get all priority for all messages? They could just pass in a super high priority for everything and screw everyone over. What if someone gives themselves a super high priority and then cancels the event? Another developer might sit there scratching their head wondering why in the world their event listener is not working. This brings up our next problem: how is `component2` supposed to know what `component1`'s priority is so that it can set the priority properly?
+
+Clearly, event priorities started with a good intention but do not work well at scale, so they do not answer Question 3 or Question 4.
 
 ## Approach 5: Components communicate in a tree structure
 
