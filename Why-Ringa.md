@@ -146,25 +146,43 @@ So what if we do this instead:
 
 Now we are getting somewhere. Here we can make this better by employing a principle:
 
-*Anytime a method name is duplicated with a different adjective, turn the adjective into a parameter*
+*When a method name is duplicated with a different qualifier, refactor the qualifier into a parameter*
 
 So let's change it up:
 
     class Component {
+      // emitToAncestors(event) {...} DELETE
+      // emitToChildren(event) {...} DELETE
       emit(event, toAncestors, toChildren) {...}
     }
 
 Much Better!
 
-Unfortunately, this means that Component is now responsible for going to every single parent and letting it know what is up. What if an ancestor wants to stop the message from going further? With a little bit of refactoring we move `bubblesToAncestors` and `propagatesToDescendents` into the `Event`:
+Unfortunately, this means that each instance of `Component` is now responsible for stepping through each ancestor and emitting the event on each one. What if an ancestor wants to stop the message from going further? With a little bit of refactoring we move `bubblesToAncestors` and `propagatesToDescendents` into the `Event`:
 
     class Event {
       constructor(type, details, bubblesToAncestors, propagatesToDescendants) {...}
     }
     ...
     class Component {
-      emit(event) {...}
+      addListener(eventType, handler) {
+        this.listeners[eventType].push(handler);
+      }
+      emit(event) {
+        if (event.bubblesToAncestors && this.parent) {
+          parent.emit(event);
+        }
+        if (event.propagatesToDescendents) {
+          this.children.forEach(child => child.emit(event);
+        }
+        if (this.listeners[event.type]) {
+          this.listeners[event.type].forEach(listener => listener(event));
+        }
+      }
     }
+    ...
+    // Send a message to everything in the entire tree!
+    component1.emit(new Event('someMessage', {}, true, true);
 
 Now each item that receives the event can check to see if `event.bubblesToAncestors` or `event.propagatesToDescendants` is set and then emit it on its parent or its children.
 
@@ -237,3 +255,8 @@ At this point I am going to stop and let you explore the entire event lifecycle.
 Needless to say the DOM event system across all browsers is powerful and is used for every `'click'`, `'keydown'`, `'mousemove'`, etc. event handled by the browser. By using `CustomEvent` anyone can do all communication in your program while ensuring high performance, a natural tree-structured prioritization, and separation of concerns.
 
 # MVC / MV*
+
+
+
+
+
