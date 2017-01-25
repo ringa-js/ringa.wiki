@@ -162,6 +162,9 @@ Unfortunately, this means that each instance of `Component` is now responsible f
 
     class Event {
       constructor(type, details, bubblesToAncestors, propagatesToDescendants) {...}
+      cancel() {
+        this.cancelled = true;
+      }
     }
     ...
     class Component {
@@ -169,20 +172,31 @@ Unfortunately, this means that each instance of `Component` is now responsible f
         this.listeners[eventType].push(handler);
       }
       emit(event) {
+        if (event.cancelled) {
+          return;
+        }
+
+        // 1st Priority: Parent
         if (event.bubblesToAncestors && this.parent) {
           parent.emit(event);
         }
+        
+        // 2nd Priority: Ourself
+        if (this.listeners[event.type] && this.children) {
+          this.listeners[event.type].forEach(listener => listener(event));
+        }
+        
+        // 3rd Priority: Children
         if (event.propagatesToDescendents) {
           this.children.forEach(child => child.emit(event);
-        }
-        if (this.listeners[event.type]) {
-          this.listeners[event.type].forEach(listener => listener(event));
         }
       }
     }
     ...
     // Send a message to everything in the entire tree!
     component1.emit(new Event('someMessage', {}, true, true);
+
+*Note: some of you might notice that this is a combination of a parent walk and a breadth-first search algorithm.*
 
 Now each item that receives the event can check to see if `event.bubblesToAncestors` or `event.propagatesToDescendants` is set and then emit it on its parent or its children.
 
@@ -255,8 +269,3 @@ At this point I am going to stop and let you explore the entire event lifecycle.
 Needless to say the DOM event system across all browsers is powerful and is used for every `'click'`, `'keydown'`, `'mousemove'`, etc. event handled by the browser. By using `CustomEvent` anyone can do all communication in your program while ensuring high performance, a natural tree-structured prioritization, and separation of concerns.
 
 # MVC / MV*
-
-
-
-
-
