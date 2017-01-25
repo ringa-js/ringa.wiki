@@ -53,7 +53,7 @@ Once again, the downside is performance at scale. For example, a DOM might have 
     ...
     eventBus.emit('someMessage')
 
-This is a huge step up. Now component3 does not have to worry about emitted messages it does not care about.
+This is a huge step up. Now `component3` does not have to worry about emitted messages it does not care about.
 
 There is one big problem with this approach. What if component2 needs to get the message first? `component1` has priority because it added a listener first!
 
@@ -63,7 +63,7 @@ There is one big problem with this approach. What if component2 needs to get the
     eventBus.on('someMessage', component2.handleSomeMessage, 1)
     ...
     eventBus.emit('someMessage')
-    
+
 Now in this case, `component2` has a priority of 1 for `'someMessage'` and the `eventBus` can intelligently hand the message to that component first even though `component`` asked for the message first.
 
 But what if `component2` handles the message and decides the message needs to be cancelled so nobody else can hear it?
@@ -87,27 +87,40 @@ Clearly, event priorities started with a good intention but do not work well at 
 
 ## Approach 5: Components communicate in a tree structure
 
-Computer science tells us that all structures with at least 3 items can take the form of a tree or a graph. Graphs are inherently unruly when it comes to management. After all, if everyone can talk to everyone else and nobody has priority, who is in charge? 
+Computer science tells us that all structures with at least 3 items can take the form of a tree or a graph. Graphs are inherently unruly when it comes to management. After all, if everyone can talk to everyone else and nobody has priority, who is in charge?
 
-Most programming structures that involve communication tend to organize into a tree. Your file system, operating system processes, and almost all GUI display structures are based on trees. Parents have one or more children, and every child only has one parent. The parent always has higher priority than the child. If you delete a directory, all its children are deleted, for example. If you changes permissions on a directory you naturally change the permissions on all of its descendants.
+Most programming structures that involve communication tend to organize into a tree. Your file system, operating system processes, and almost all GUI display structures are based on trees. In a tree, parents have one or more children, and every child only has *only one* parent. The parent always has complete control over the child and must have priority in handling all events. If you delete a directory, all its children are deleted, for example. If you changes permissions on a directory you naturally change the permissions on all of its descendants.
 
 One reason this tree structure works so well for communication is that all communication can be accomplished in an ordered manner if we say that each node can *only* communicate to:
 
-1) Its parent
-2) All its children
+1. Its parent
+2. All its children
 
 If a child needs to communicate to another child, it should do so through its parent. This allows everything to talk to everything else, but with a natural order of prioritization.
 
 Heck, even our `eventBus` examples above are a tree structure with one root node (the `eventBus`) and N leaf nodes (the `component`s) with a depth of 1. The guideline was that all leaves in the tree can only communicate to each other if they communicate through the root node. So `component1` can only communicate to `component2` through the `eventBus`.
 
-Now combining everything we have learned:
+Combining everything we have learned so far, we can communicate with our parent and all our children like so:
 
-    this.parent.emit('someMessage');
-    this.children.forEach(child => child.emit('someMessage');
+    class Component {
+      constructor(parent) {
+        this.children = [];
+        this.parent = parent;
+      }
+      addChild(child) {
+        this.children.push(child);
+      }
+      emit(event) {...}
+    }
+    ...
+    component.parent.emit(message);
+    component.children.forEach(child => child.emit(message);
 
-There is downside to this. What if something really important happens in a child and it needs to tell *all* of its ancestors (parent, parent's parent, etc.) about the event?
+What if something really important happens in a child and it needs to tell *all* of its ancestors (parent, parent's parent, etc.) about the event?
 
-    let parent = this.parent;
+We can do this:
+
+    let parent = component.parent;
     while (parent !== undefined) { // root node doesn't have a parent!
       parent.emit('someMessage');
       parent = parent.parent;
@@ -115,12 +128,20 @@ There is downside to this. What if something really important happens in a child
 
 This is nice, but it is also requires 5 lines of code. It's not very practical. Coming back to Question 2, this is not very fun to write *every* time. Also more code means more bugs, so it is also not very scalable.
 
-So what if we have this instead:
+So what if we do this instead:
 
     class Component {
       emit(event) {...}
-      emitToAncestors(event) {...}
-      emitToChildren(event) {...}
+      emitToAncestors(event) {
+        let parent = this.parent;
+        while (parent !== undefined) { // root node doesn't have a parent
+          parent.emit('someMessage');
+          parent = parent.parent;
+        }
+      }
+      emitToChildren(event) {
+        this.children.forEach(child => child.emit('someMessage');
+      }
     }
 
 Now we are getting somewhere. Here we can make this better by employing a principle:
@@ -135,7 +156,7 @@ So let's change it up:
 
 Much Better!
 
-Unfortunately, this means that Component is now responsible for going to every single parent and letting it know what is up. What if an ancestor wants to stop the message from going further? With a little bit of refactoring we get this:
+Unfortunately, this means that Component is now responsible for going to every single parent and letting it know what is up. What if an ancestor wants to stop the message from going further? With a little bit of refactoring we move `bubblesToAncestors` and `propagatesToDescendents` into the `Event`:
 
     class Event {
       constructor(type, details, bubblesToAncestors, propagatesToDescendants) {...}
@@ -145,11 +166,15 @@ Unfortunately, this means that Component is now responsible for going to every s
       emit(event) {...}
     }
 
-Now each item that receives the event can check to see if event.bubblesToAncestors or event.propagatesToDescendants is set and then pass it to its parent or its children.
+Now each item that receives the event can check to see if `event.bubblesToAncestors` or `event.propagatesToDescendants` is set and then emit it on its parent or its children.
 
-Hmm, but now we have a huge issue again. Unfortunately `propagatesToDescendants` is going to be ridiculously slow if it is dispatched from the root node and their are 10,000 descendants. When a program is small and only has 100 descendants, it might be tempting to dispatch lots of events from the root node but once the program scales this is going to get exponentially slower.
+But now we have a huge issue again. Unfortunately `propagatesToDescendants` is going to be ridiculously slow if it is dispatched from the root node and there are 10,000 descendants. When a program is small and only has 100 descendants, it might be tempting to dispatch lots of events from the root node but once the program scales this is going to get exponentially slower.
 
-To be on the safe side, we remove `propagatesToDescendants` to protect developers from ourselves. We still need a way for parents to communicate to descendants. Well, we know that children can easily look through their ancestors and and listen for events. What if we do this:
+To be on the safe side, we remove `propagatesToDescendants` to protect developers from ourselves.
+
+Now we still need a way for parents to communicate to descendants. We know that children can easily look through their ancestors and listen for events.
+
+What if we invert control and let child components listen to the root directly, similar to employees in an organization subscribing to their boss' blog:
 
     class Event {
       constructor(type, detail, bubbles);
@@ -168,32 +193,38 @@ To be on the safe side, we remove `propagatesToDescendants` to protect developer
     ...
     class MyComponent {
       constructor() {
+        // SUBSCRIBE TO ROOT MESSAGE
         this.root.on('someImportantMessage', () => {
           console.log('Yeah, so, the president just sent me an email...');
         });
       }
     }
 
-But how can an ancestor keep its parent from receiving an event?
+Excellent, now if the root node  has to say something super important, every single component has the ability to listen directly to root without root having to emit to every descendant in the application.
 
-## Approach 6: Approach 5 with cancellation
+## Final Approach
 
-Let's start to organize our naming to match the way this is implemented in the DOM according to the W3C and specifications:
+Now we can take all of the principles we have discovered and build out a basic event system that works well with the natural tree structure of a browser client.
+
+Let's start by organizing our naming to match the way this is implemented in the DOM according to the W3C and specifications:
 
 * `on()` becomes `addEventListener()`
 * `emit()` becomes `dispatchEvent()`
 * `get root()` becomes `document` or `window`
 * `cancel()` is called `stopPropagation()`
-* `Component` is `DOMNode`
+* `Component` is `EventTarget`
+* `parent` is `parentNode`
 
     class Event {
       constructor(type, detail, bubbles);
       stopPropagation() {...}; // cancel
     }
     ...
-    class DOMNode {
+    class EventTarget {
       dispatchEvent(event) {...}
       addEventListener(eventType, handler) {...}
+      get children()
+      get parentNode()
     }
 
 Now any listener for the event in the ancestor tree can cancel the event any time it wants!
@@ -206,8 +237,3 @@ At this point I am going to stop and let you explore the entire event lifecycle.
 Needless to say the DOM event system across all browsers is powerful and is used for every `'click'`, `'keydown'`, `'mousemove'`, etc. event handled by the browser. By using `CustomEvent` anyone can do all communication in your program while ensuring high performance, a natural tree-structured prioritization, and separation of concerns.
 
 # MVC / MV*
-
-
-
-
-
