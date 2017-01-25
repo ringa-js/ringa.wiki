@@ -2,14 +2,12 @@
 
 Ringa is a developer-experience centered framework designed to scale.
 
-Every decision in the development of this framework considers:
-
 For every architectural decision, we asked the following questions:
 
 1) What is the problem?
 2) What would be the most enjoyable code to write to solve it?
-3) Is this going to scale and not impact the computers performance?
-4) Is this going to scale and not impact the next developers performance?
+3) Is this going to scale and not impact the *computers performance*?
+4) Is this going to scale and not impact the *next developers performance*?
 
 Following these questions we went back to the drawing board and put on our computer scientist caps.
 
@@ -205,5 +203,9 @@ At this point I am going to stop and let you explore the entire event lifecycle.
 
 Needless to say the DOM event system across all browsers is powerful and is used for every `'click'`, `'keydown'`, `'mousemove'`, etc. event handled by the browser. By using `CustomEvent` anyone can do all communication in your program while ensuring high performance, a natural tree-structured prioritization, and separation of concerns.
 
-# Okay, what does this have to do with Ringa
+# MVC / MV*
+
+
+
+
 
