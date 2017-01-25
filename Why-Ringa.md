@@ -178,7 +178,7 @@ Unfortunately, this means that each instance of `Component` is now responsible f
 
         // 1st Priority: Parent
         if (event.bubblesToAncestors && this.parent) {
-          parent.emit(event);
+          this.parent.emit(event);
         }
         
         // 2nd Priority: Ourself
@@ -187,7 +187,7 @@ Unfortunately, this means that each instance of `Component` is now responsible f
         }
         
         // 3rd Priority: Children
-        if (event.propagatesToDescendents) {
+        if (event.propagatesToDescendants) {
           this.children.forEach(child => child.emit(event);
         }
       }
@@ -198,9 +198,9 @@ Unfortunately, this means that each instance of `Component` is now responsible f
 
 *Note: some of you might notice that this is a combination of a parent walk and a breadth-first search algorithm.*
 
-Now each item that receives the event can check to see if `event.bubblesToAncestors` or `event.propagatesToDescendants` is set and then emit it on its parent or its children.
+Now each item that receives the event can check to see if `event.bubblesToAncestors` or `event.propagatesToDescendants` is set and then emit it appropriately only if the event has not been cancelled.
 
-But now we have a huge issue again. Unfortunately `propagatesToDescendants` is going to be ridiculously slow if it is dispatched from the root node and there are 10,000 descendants. When a program is small and only has 100 descendants, it might be tempting to dispatch lots of events from the root node but once the program scales this is going to get exponentially slower.
+But now we have a scaling issue again. Unfortunately `propagatesToDescendants` is going to be ridiculously slow if it is dispatched from the root node and there are 10,000 descendants. When a program is small and only has 100 descendants, it might be tempting to dispatch lots of events from the root node but once the program scales this is going to get exponentially slower.
 
 To be on the safe side, we remove `propagatesToDescendants` to protect developers from ourselves.
 
@@ -269,3 +269,8 @@ At this point I am going to stop and let you explore the entire event lifecycle.
 Needless to say the DOM event system across all browsers is powerful and is used for every `'click'`, `'keydown'`, `'mousemove'`, etc. event handled by the browser. By using `CustomEvent` anyone can do all communication in your program while ensuring high performance, a natural tree-structured prioritization, and separation of concerns.
 
 # MVC / MV*
+
+
+
+
+
