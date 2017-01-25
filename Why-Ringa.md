@@ -1,15 +1,15 @@
 # Getting Started
 
-Ringa is a developer-experience centered framework designed to scale. For everything, we consider three questions:
+Ringa is a developer-experience centered framework designed to scale.
+
+Every decision in the development of this framework considers:
 
 * Question 1) What is the problem?
 * Question 2) What would be the most enjoyable code to write to solve it?
-* Question 3) Is this going to scale?
-* Question 4) What is the most debuggable code for the next developer?
+* Question 3) Is this going to scale and not impact the computers performance?
+* Question 4) Is this going to scale and not impact the next developers performance?
 
-Step 2 employs writing 'target code' or the type of code I wish I could write to solve the problem before any code writing begins. Unfortunately, Step 3 is normally not considered until scale actually become a problem! Sometimes, this explains why frameworks like Redux are consistently needing new extensions and plugins built (e.g. Thunk). While the smaller codebases like Redux can boast about being only 2kb, the number of extensions you might need to add and the added complexity of needing to mix and match them and each one changing over time can make things difficult to maintain and bloat your code.
-
-Our approach to Ringa is different. We went back to the drawing board and our goal is to hopefully solve the majority of the problems from the beginning.
+Following these questions we went back to the drawing board and put on our computer scientist caps.
 
 Here is the entire thought process behind Ringa and why it will work for you.
 
@@ -17,7 +17,7 @@ Here is the entire thought process behind Ringa and why it will work for you.
 
 Over the lifecycle of any new framework new patterns evolve in how components can communicate to each other. Like cells evolving into multicellular organisms and multicellular organisms evolving into animals so each framework tends to repeat history.
 
-We took a step back and decided to learn from the past. And we started with the basics of component communication.
+We decided to learn from the past and started with the basics of component communication.
 
 ## Approach 1: Components have lots of private conversations about everything
 
