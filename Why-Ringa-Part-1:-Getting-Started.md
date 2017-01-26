@@ -9,4 +9,20 @@ For every architectural decision, we asked the following questions:
 
 Following these questions we went back to the drawing board and put on our computer scientist caps.
 
+Ringa provides the following high-level architectural advantages:
+
+* Use of the DOM event system
+  * Controllers are attached to a DOM node so there are no God objects
+  * Use 'bubble' and 'capture' to communicate between controllers through the DOM
+  * All RingaEvents include information on the view that dispatched them, the line of code they were dispatched from, the controller that is handling them, the commands that are responding, and much, much more
+* Follows the Best MVC principles
+  * Controllers are designed to keep your view, API, control, and model separated
+* Asynchronous Syntax
+  * Writing complicated trees of asynchronous and synchronous processes is simple
+  * Reading someone else's complex tree of asynchronous tasks is straightforward
+  * Extending, intercepting, or injecting into an existing asynchronous process is easy, but never interferes with debugging so there are no surprises
+  * Debugging when something fails in a complex tree of asynchronous tasks is at your fingertips
+
+Ringa is designed for enterprise-level applications and scales with your team to keep everyone happy. It is designed with the idea that you will eventually have a large application with a lot of library dependencies and also so that your code can be cordoned off into discrete sections so that there is less developer conflict on merges.
+
 *Note: The following requires a basic understanding of Javascript, Object-oriented programming, and a very basic understanding of nodes, trees, graphs, and algorithms.*
