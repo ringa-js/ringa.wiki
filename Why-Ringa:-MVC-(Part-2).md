@@ -1,20 +1,24 @@
-As your client application, the company, and your team grows, code complexity increases exponentially. Refactoring tools can help resolve some of the problems that come up, but this only helps for so long as the software patterns applied at the beginning of development begin to reveal their limits.
+As your client application, the company, and your team grows code complexity increases exponentially. Refactoring tools can help resolve some of the problems, but only for so long until the software patterns used at the beginning of development begin to reveal their limits.
 
-Tiny changes in the API, like adding a field for a user profile picture, suddenly have trickle-down effects throughout the entire codebase.
+Tiny changes in the API, like adding a field for a user profile picture, suddenly have trickle-down effects throughout the entire codebase. Before you know it, you are rewriting your entire application or spending hours on what used to be small bugs.
 
-Little updates to the graphical comps like swapping a list for a grid now require restructing a ton of view components. And if the old view components were making database calls and managing the logic of validating the data, suddenly a tiny change like swapping one view component might affect thousands of lines of code.
+"Little updates" to the view like swapping a list for a grid now require restructuring your entire view. And if the old view components were making database calls and managing the logic of validating the data, this might affect thousands of lines of code. Before you know it, your developers are complaining that the application code "sticks", is "unmanageable", and needs to be completely rewritten. Managers stand back in shock wondering why in the world the same developer who was raving about how awesome the codebase was 2 months ago is now saying it is complete garbage.
 
-At some point one of these will occur:
+The main reasons the codebase ends up like this is because at some point one of these will occur:
 
-1. Your *M*odel changes: the API will be updated
-2. Your *V*iew changes: the UX or comps will change
-3. Your *C*ontrol changes: refactoring of logic will be required or business direction of company will change
+1. Your *M*odel changes (e.g. the API is expanded)
+2. Your *V*iew changes (e.g. the UX or comps change)
+3. Your *C*ontrol changes (e.g. refactoring of logic is required or business direction of company changes)
 
-From this, the generic term MVC was born indicating a separation in concerns between the Model, View, and Control of your applications. I might add as an aside that often the API is treated as a separate fourth component but it is normally included under the category of Control.
+Each time this happens, the codebase becomes more complicated and more tightly intertwined like a box of christmas lights that gets a new strand added every development iteration.
+
+Over time the MVC pattern was born to indicate separating the concerns of the Model, View, and Control of your application.
+
+*Note: Sometimes the API is treated as a separate fourth component but it is normally categorized as part of the Control.*
 
 # MVC Communication
 
-How should the Model, View, and Controller communicate with each other?
+How should the Model, View, and Controller communicate with each other? What are their responsibilities?
 
 ## Basic Approach
 
