@@ -1,6 +1,6 @@
 # Guiding Principles
 
-For every architectural decision, we asked the following questions:
+For every architectural decision when designing Ringa we asked the following questions:
 
 1. What is the problem?
 2. What would be the most enjoyable code to write to solve it?
