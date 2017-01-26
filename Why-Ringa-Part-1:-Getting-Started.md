@@ -1,5 +1,3 @@
-Ringa is a developer-experience centered framework designed to scale.
-
 # Guiding Principles
 
 For every architectural decision, we asked the following questions:
