@@ -261,6 +261,8 @@ Ringa uses the built-in browser event system instead of its own event bus. The r
 * Ringa controllers can be easily given an area of responsibility depending on where on the view they are attached
 * Ringa controllers can respond to view events (like listening for all clicks in the capture phase to run metrics on user interaction)
 * Ringa controllers can communicate with each other easily through the DOM and bubbling or capture events
+* By forcing Ringa controllers to be attached to the DOM we avoid the pitfalls of singletons
+* By avoiding singletons we can easily create libraries that have both view and controllers and they can easily integrate with other versions of Ringa or even an application that does not use Ringa at all
 
 # Conclusion
 
