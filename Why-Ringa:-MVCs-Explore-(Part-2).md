@@ -1,4 +1,4 @@
-As your client application, the company, and your team grows, the complexity increases of your codebase increases exponentially. Refactoring tools can help resolve some of the problems that come up, but this only helps for so long as the software patterns applied at the beginning of development begin to reveal their limits.
+As your client application, the company, and your team grows, code complexity increases exponentially. Refactoring tools can help resolve some of the problems that come up, but this only helps for so long as the software patterns applied at the beginning of development begin to reveal their limits.
 
 Tiny changes in the API, like adding a field for a user profile picture, suddenly have trickle-down effects throughout the entire codebase.
 
