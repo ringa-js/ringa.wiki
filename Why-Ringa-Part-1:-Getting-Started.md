@@ -16,6 +16,7 @@ Ringa provides the following high-level architectural advantages:
 * **Uses DOM event system**
   * Controllers are attached to a DOM node so there are no God objects
   * Use 'bubble' and 'capture' to communicate between controllers through the DOM
+  * Intercept events at a higher level in the DOM so that the root of your application always has complete control
   * All RingaEvents include information on the view that dispatched them, the line of code they were dispatched from, the controller that is handling them, the commands that are responding, and much, much more
 * **Follows the Best MVC principles**
   * Controllers are designed to keep your view, API, control, and model separated
