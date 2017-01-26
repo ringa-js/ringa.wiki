@@ -188,6 +188,11 @@ A Ringa command tree is analogous to a tree of processes to be run, with special
   * Functions
   * Timeouts
   * Custom executors
+* **Sharing**
+  * Commands can be shared across controllers
+  * Events can be caught by multiple controllers
+* **Interception**
+  * Controllers can listen for events from other controllers in the DOM heirarchy to intercept events (capture phase) or add additional functionality (bubble phase)
 
 Because the command tree is defined in your controller before it is ever triggered, you can easily see the entire structure of what *should* happen in your application without having to inspect a lot of code. In addition because the business logic of each command is separated from the controller itself, you do not have to wade through the business logic to view the overall structure.
 
