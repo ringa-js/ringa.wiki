@@ -11,13 +11,13 @@ Following these questions we went back to the drawing board and put on our compu
 
 Ringa provides the following high-level architectural advantages:
 
-* Use of the DOM event system
+* *Uses DOM event system*
   * Controllers are attached to a DOM node so there are no God objects
   * Use 'bubble' and 'capture' to communicate between controllers through the DOM
   * All RingaEvents include information on the view that dispatched them, the line of code they were dispatched from, the controller that is handling them, the commands that are responding, and much, much more
-* Follows the Best MVC principles
+* *Follows the Best MVC principles*
   * Controllers are designed to keep your view, API, control, and model separated
-* Asynchronous Syntax
+* *Asynchronous Syntax*
   * Writing complicated trees of asynchronous and synchronous processes is simple
   * Reading someone else's complex tree of asynchronous tasks is straightforward
   * Extending, intercepting, or injecting into an existing asynchronous process is easy, but never interferes with debugging so there are no surprises
