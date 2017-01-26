@@ -28,5 +28,3 @@ Ringa provides the following high-level architectural advantages:
 # Developing with Ringa
 
 Ringa is designed for enterprise-level applications and scales with your team to keep everyone happy. It is designed with the idea that you will eventually have a large application with a lot of library dependencies and also so that your code can be cordoned off into discrete sections so that there is less developer conflict on merges.
-
-*Note: The following requires a basic understanding of Javascript, Object-oriented programming, and a very basic understanding of nodes, trees, graphs, and algorithms.*
