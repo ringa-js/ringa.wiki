@@ -230,6 +230,8 @@ Let's start by organizing our naming to match the way this is implemented in the
 * `Component` is `EventTarget`
 * `parent` is `parentNode`
 
+Here is the example code with renaming:
+
     class Event {
       constructor(type, detail, bubbles);
       stopPropagation() {...}; // cancel
@@ -244,12 +246,21 @@ Let's start by organizing our naming to match the way this is implemented in the
 
 Now any listener for the event in the ancestor tree can cancel the event any time it wants!
 
-At this point I am going to stop and let you explore the entire event lifecycle. Things I have not covered include:
+At this point you can take some time to explore the entire event lifecycle of the DOM. Things I have not covered include:
 
 * `stopPropagation()` vs. `stopImmediatePropagation()`
 * 'capture' vs. 'bubble' phases of an events life
 
 Needless to say the DOM event system across all browsers is powerful and is used for every `'click'`, `'keydown'`, `'mousemove'`, etc. event handled by the browser. By using `CustomEvent` anyone can do all communication in your program while ensuring high performance, a natural tree-structured prioritization, and separation of concerns.
+
+# Let's Use It!
+
+Ringa uses the built-in browser event system instead of its own event bus. The reasons for this are numerous, but here are a few that are super useful:
+
+* Reuse of concepts developers are already forced to learn
+* Ringa controllers can be easily given an area of responsibility depending on where on the view they are attached
+* Ringa controllers can respond to view events (like listening for all clicks in the capture phase to run metrics on user interaction)
+* Ringa controllers can communicate with each other easily through the DOM and bubbling or capture events
 
 # Conclusion
 
