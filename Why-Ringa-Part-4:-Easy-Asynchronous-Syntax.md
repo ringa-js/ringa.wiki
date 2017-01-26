@@ -1,10 +1,10 @@
-As a general rule, whenever the controller is told to do something we should always assume it is asynchronous. The reason is that if an action changes from synchronous to asynchonous we do not want to have to update any of the other code in the controller or the application.
+As a general rule, whenever the controller is told to do something we should always assume it is asynchronous. The reason is that if an action changes from synchronous to asynchronous we do not want to have to update any of the other code in the controller or the application.
 
 This is the underlying rule behind the development of Javascript Promises: provide a core pattern and library for developers to follow to add asynchronous code to their application.
 
 Ringa was originally developed before promises and it provided a unique solution. That said, it does have built-in support for promises so that your team can get the best of both worlds.
 
-# Decouple the View from Asynchronicity
+# Decouple View from Asynchronous Control
 
 Consider the following code:
 
@@ -122,7 +122,7 @@ So, using native Promises:
 
 *Note: this promise code could be highly optimized using a library like Bluebird or Q for Angular.*
 
-The first major advantage of promises is the ability to add a `catch()` call at any point and intercept problems. Promises essentially unifed what everyone was doing with callbacks.
+The first major advantage of promises is the ability to add a `catch()` call at any point and intercept problems. Promises essentially unified what everyone was doing with callbacks.
 
 One huge advantage of promises is that they can be passed around your application and other objects can listen to them. For example, you could setup your API like this:
 
@@ -168,21 +168,23 @@ Ringa code looks like this:
       ]);
 
     // In View
-    Ringa.dispatch('getuserByUsername', { username });
+    Ringa.dispatch('getUserByUsername', { username });
 
-A Ringa command tree is analagous to a tree of processes to be run, with special rules on what to do when one has completed. Ringa manages:
+A Ringa command tree is analogous to a tree of processes to be run, with special rules on what to do when one has completed.
 
-* Injection
+Ringa Controllers manage:
+
+* **Injection**
   * Injection of appropriate objects into each command by name
   * Failing gracefully when a parameter is missing
-* Parallels
+* **Parallels**
   * Commands can be chosen to run in parallel and Ringa does not pass execution onto the next command until all parallel commands have completed
-* Failure Handling
+* **Failure**
   * All commands can call fail or throw an error and the Ringa controller gracefully handles the issue
   * All RingaEvents can be cancelled and every command in the command tree that has already run has the ability to roll back their last action as a response
 
 
- Because this tree is defined in your controller before it is triggered, you can easiliy see the entire structure of what *should* happen without having to inspect a lot of code. In addition because the business logic of each command is separated from the controller itself, you do not have to wade through the business logic to view the overall structure.
+ Because this tree is defined in your controller before it is triggered, you can easily see the entire structure of what *should* happen without having to inspect a lot of code. In addition because the business logic of each command is separated from the controller itself, you do not have to wade through the business logic to view the overall structure.
 
 Ringa sees the control of the application like this:
 
