@@ -170,7 +170,19 @@ Ringa code looks like this:
     // In View
     Ringa.dispatch('getuserByUsername', { username });
 
-A Ringa command tree is just a tree of processes to be run, with special rules on what to do when one has completed. Because this tree is defined in your controller before it is triggered, you can easiliy see the entire structure of what *should* happen without having to inspect a lot of code. In addition because the business logic of each command is separated from the controller itself, you do not have to wade through the business logic to view the overall structure.
+A Ringa command tree is analagous to a tree of processes to be run, with special rules on what to do when one has completed. Ringa manages:
+
+* Injection
+  * Injection of appropriate objects into each command by name
+  * Failing gracefully when a parameter is missing
+* Parallels
+  * Commands can be chosen to run in parallel and Ringa does not pass execution onto the next command until all parallel commands have completed
+* Failure Handling
+  * All commands can call fail or throw an error and the Ringa controller gracefully handles the issue
+  * All RingaEvents can be cancelled and every command in the command tree that has already run has the ability to roll back their last action as a response
+
+
+ Because this tree is defined in your controller before it is triggered, you can easiliy see the entire structure of what *should* happen without having to inspect a lot of code. In addition because the business logic of each command is separated from the controller itself, you do not have to wade through the business logic to view the overall structure.
 
 Ringa sees the control of the application like this:
 
