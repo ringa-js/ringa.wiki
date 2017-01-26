@@ -172,7 +172,7 @@ Ringa code looks like this:
 
 A Ringa command tree is analogous to a tree of processes to be run, with special rules on what to do when one has completed.
 
-Ringa Controllers manage:
+`Ringa.Controller`s manage:
 
 * **Injection**
   * Injection of appropriate objects into each command by name
@@ -180,23 +180,20 @@ Ringa Controllers manage:
 * **Parallels**
   * Commands can be chosen to run in parallel and Ringa does not pass execution onto the next command until all parallel commands have completed
 * **Failure**
-  * All commands can call fail or throw an error and the Ringa controller gracefully handles the issue
-  * All RingaEvents can be cancelled and every command in the command tree that has already run has the ability to roll back their last action as a response
+  * All commands can call `fail()` or `throw` an error and the `Ringa.Controller` gracefully handles the issue
+  * All `RingaEvent`s can be cancelled and every command in the command tree that has already run has the ability to roll back their last action as a response
+* **Any Executor Type**
+  * Promises
+  * Events (DOM or CustomEvent)
+  * Functions
+  * Timeouts
+  * Custom executors
 
+Because the command tree is defined in your controller before it is ever triggered, you can easily see the entire structure of what *should* happen in your application without having to inspect a lot of code. In addition because the business logic of each command is separated from the controller itself, you do not have to wade through the business logic to view the overall structure.
 
- Because this tree is defined in your controller before it is triggered, you can easily see the entire structure of what *should* happen without having to inspect a lot of code. In addition because the business logic of each command is separated from the controller itself, you do not have to wade through the business logic to view the overall structure.
-
-Ringa sees the control of the application like this:
+Ringa splits your application into sky and ground view helping you navigate from both directions:
 
 * *Controller*: sky view of every possible thing your controller can respond to and the tree of commands it produces.
 * *Command*: ground view of the responsibility of this particular command.
-
-In addition, you do not just have to use commands in a Ringa tree. You can also use:
-
-* Promises
-* Events
-* Functions
-* Timeouts
-* Custom executors
 
 The possibilities are endless in how you respond to a command and you can mix and match complex asynchronous and synchronous processes together as a response to events.
