@@ -9,7 +9,7 @@ For every architectural decision, we asked the following questions:
 3. Is this going to scale and not impact the *computers performance*?
 4. Is this going to scale and not impact the *next developers performance*?
 
-Following these questions we went back to the drawing board and put on our computer scientist caps.
+We went back to the drawing board and put on our computer scientist caps to solve each one, and so a basic understanding of trees, graphs, algorithms, and software design patterns like singletons, factories, decorators, and dependency injection is a huge plus.
 
 # Advantages
 
