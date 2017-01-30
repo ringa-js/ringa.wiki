@@ -4,4 +4,4 @@ Ringa is a thoroughly scalable, extensible, enterprise-level control paradigm fo
 
 To get started with Ringa, we recommend reading through the 'Why Ringa?' section in the right navbar.
 
-![](http://www.giphy.com/gifs/l0Ex0A8ziYWjSdfYA)
+![](https://media.giphy.com/media/l0Ex0A8ziYWjSdfYA/giphy.gif)
