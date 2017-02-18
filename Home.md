@@ -4,4 +4,4 @@ Ringa is a thoroughly scalable, extensible, enterprise-level control paradigm fo
 
 To get started with Ringa, we recommend reading through the 'Why Ringa?' section in the right navbar.
 
-![](https://media.giphy.com/media/l0Ex0A8ziYWjSdfYA/giphy.gif)
+**Ringa is in pre-release and initial version should be released by end of February 2017, all opinions and bug reporting would be appreciated!**
