@@ -10,7 +10,7 @@ In keeping with topics you are probably already familiar with from other framewo
 
 # Event Dispatch
 
-A `RingaEvent` is designed to be dispatched on a DOM Node or a Ringa `Bus`. When dispatched on a DOM node, the `RingaEvent` is wrapped with a CustomEvent.
+A `RingaEvent` is designed to be dispatched on a DOM Node or a Ringa `Bus`. When dispatched on a DOM node, the `RingaEvent` is wrapped with a Browser [`CustomEvent`](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent).
 
 Like all Events, a `detail` object can be attached. The properties on the `RingaEvent` `detail` Object are available for injection by name into methods everywhere in the rest of the lifecycle, so choose names wisely.
 
