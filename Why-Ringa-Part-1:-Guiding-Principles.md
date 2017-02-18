@@ -1,5 +1,3 @@
-# Guiding Principles
-
 When designing Ringa we asked the following questions:
 
 1. What is the development problem?
