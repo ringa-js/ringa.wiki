@@ -1,8 +1,8 @@
 # Guiding Principles
 
-For every architectural decision when designing Ringa we asked the following questions:
+When designing Ringa we asked the following questions:
 
-1. What is the problem?
+1. What is the development problem?
 2. What would be the most enjoyable code to write to solve it?
 3. Is this going to scale and not impact the *computers performance*?
 4. Is this going to scale and not impact the *next developers performance*?
