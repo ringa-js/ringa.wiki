@@ -1,0 +1,53 @@
+# Overview
+
+Similar to a lot of other frameworks, the Ringa lifecycle was designed with five stages in mind:
+
+1. Event Dispatch
+2. Controller Catch
+3. Thread Execution
+4. Model Update
+5. View Refresh
+
+# Event Dispatch
+
+A RingaEvent is designed to be dispatched on a DOM Node or a Ringa Bus. When dispatched on a DOM node, the RingaEvent is wrapped with a CustomEvent.
+
+Like all Events, a `detail` object can be attached. The properties on the RingaEvent detail Object are available for injection by name into methods everywhere in the rest of the lifecycle, so choose names wisely.
+
+# Controller Catch
+
+Ringa Controllers may at first seem like glorified event handlers, but they are far more. The Ringa Controller is responsible for organizing the threads that a Ringa event can trigger. This means that two RingaEvents with the same type can be dispatched at the same time and the Controller will make sure to keep all the execution separate and make sure that the scope of all the injections is separated.
+
+In addition, the Controller manages your API errors, any Error throws, and any custom calls to fail or cancel events, allowing for rollback of previous executors.
+
+# Thread Execution
+
+This is the meat and potatoes of Ringa. Every Thread in Ringa is a collection of sequential executors. Each executor can be:
+
+* **`Command` Subclass**: if you want custom control over timeouts and reuse across threads
+* **`ExecutorAbstract`**: Subclass: advanced custom implementations
+* **`function`**: for simple tasks
+* **`Number`**: sleep for N milliseconds
+* **`Array`**: execute a set of executors in parallel and wait for all of them to complete
+* **`string` or `dispatch(...)`**: dispatch a RingaEvent to trigger another thread and wait for it to complete
+* **`stop`**: debugging capability to halt the thread temporarily for console inspection
+* **`iif()`**: run one executor if a condition is truthy and another if a condition is falsey
+* **`forEach()`**: run an executor for each item in an `Array` sequentially
+* **`forEachParallel()`**: run an executor for each item in an `Array` in parallel and wait for all to be completed
+* **`interval()`**: run an executor every N milliseconds until a condition is truthy
+* **`assign()`**: merge details into the RingaEvent detail object
+* More to come... like `while`
+
+Each executor is asynchronous but looks synchronous when being read to help remove the confusion of complex asynchronous code.
+
+# Model Update (optional)
+
+During any executor execution, you will probably need to update models. Ringa `Models` are designed so that individual properties or groups of properties, when updated, can send out a signal that they have changed. You can watch these properties and make updates to the view (or other code) based on the changes.
+
+Each Ringa `Model` subclass has full control over when the view gets notified of changes. As a result, if you want to improve performance even more you can only notify the view when you want to that a change has occurred.
+
+# View Update (optional)
+
+Ringa extensions like [react-ringa](http://www.github.com/jung-digital/react-ringa) have built-in functionality to tie in seamlessly with your favorite framework and update the smallest subset of view components necessary when a property changes. In addition, changes are batched so that if you change a property numerous times or a set of properties the associated views only get notified once per stack frame. So you can rest easy knowing your view will be updated the least number of times necessary.
+
+![Diagram](http://i.imgur.com/BWhTZOk.jpg "Lifecycle Diagram")
