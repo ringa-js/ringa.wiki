@@ -48,7 +48,7 @@ Each Ringa `Model` subclass has full control over when the view gets notified of
 
 # View Update (optional)
 
-Ringa extensions like [react-ringa](http://www.github.com/jung-digital/react-ringa) have built-in functionality to tie in seamlessly with your favorite framework and update the smallest subset of view components necessary when a property changes. In addition, changes are batched so that if you change a property numerous times or a set of properties the associated views only get notified once per stack frame. So you can rest easy knowing your view will be updated the least number of times necessary.
+Ringa extensions like [react-ringa](http://www.github.com/jung-digital/react-ringa) have built-in functionality to tie in seamlessly with your favorite framework and update the smallest subset of view components necessary when a property changes. In addition, changes are batched so that if you change a property numerous times or a set of properties the associated views only get notified once per stack frame. So you can rest easy knowing your view will be updated the fewest number of times necessary.
 
 # Diagram Summary
 
