@@ -1,6 +1,6 @@
 # Overview
 
-Similar to a lot of other frameworks, the Ringa lifecycle was designed with five stages in mind:
+In keeping with topics you are probably already familiar with from other frameworks, the Ringa lifecycle was designed with five stages in mind:
 
 1. Event Dispatch
 2. Controller Catch
