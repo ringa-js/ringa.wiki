@@ -36,6 +36,7 @@ This is the meat and potatoes of Ringa. Every `Thread` in Ringa is a collection 
 * **`forEachParallel()`**: run an executor for each item in an `Array` in parallel and wait for all to be completed
 * **`interval()`**: run an executor every N milliseconds until a condition is truthy
 * **`assign()`**: merge details into the RingaEvent detail object
+* **`spawn()`**: start an executor and do not wait for it to complete before continuing
 * More to come... like `while`
 
 Each executor is asynchronous but looks synchronous when being read to help remove the confusion of complex asynchronous code.
