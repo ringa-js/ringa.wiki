@@ -10,22 +10,22 @@ Similar to a lot of other frameworks, the Ringa lifecycle was designed with five
 
 # Event Dispatch
 
-A RingaEvent is designed to be dispatched on a DOM Node or a Ringa Bus. When dispatched on a DOM node, the RingaEvent is wrapped with a CustomEvent.
+A `RingaEvent` is designed to be dispatched on a DOM Node or a Ringa `Bus`. When dispatched on a DOM node, the `RingaEvent` is wrapped with a CustomEvent.
 
-Like all Events, a `detail` object can be attached. The properties on the RingaEvent detail Object are available for injection by name into methods everywhere in the rest of the lifecycle, so choose names wisely.
+Like all Events, a `detail` object can be attached. The properties on the `RingaEvent` `detail` Object are available for injection by name into methods everywhere in the rest of the lifecycle, so choose names wisely.
 
 # Controller Catch
 
-Ringa Controllers may at first seem like glorified event handlers, but they are far more. The Ringa Controller is responsible for organizing the threads that a Ringa event can trigger. This means that two RingaEvents with the same type can be dispatched at the same time and the Controller will make sure to keep all the execution separate and make sure that the scope of all the injections is separated.
+Ringa `Controller`s may at first seem like glorified event handlers, but they are far more. The Ringa `Controller` is responsible for organizing the threads that a Ringa event can trigger. This means that two `RingaEvents` with the same type can be dispatched at the same time and the `Controller` will make sure to keep all the execution separate and make sure that the scope of all the injections is separated.
 
-In addition, the Controller manages your API errors, any Error throws, and any custom calls to fail or cancel events, allowing for rollback of previous executors.
+In addition, the `Controller` has default management for all your API errors, any Error throws, and any custom calls to either fail or cancel the event and all its associated threads. This allows for rollback of already completed executors and custom error handling.
 
 # Thread Execution
 
-This is the meat and potatoes of Ringa. Every Thread in Ringa is a collection of sequential executors. Each executor can be:
+This is the meat and potatoes of Ringa. Every `Thread` in Ringa is a collection of sequential executors. Each executor can be:
 
 * **`Command` Subclass**: if you want custom control over timeouts and reuse across threads
-* **`ExecutorAbstract`**: Subclass: advanced custom implementations
+* **`ExecutorAbstract` Subclass**: advanced custom implementations
 * **`function`**: for simple tasks
 * **`Number`**: sleep for N milliseconds
 * **`Array`**: execute a set of executors in parallel and wait for all of them to complete
@@ -49,5 +49,9 @@ Each Ringa `Model` subclass has full control over when the view gets notified of
 # View Update (optional)
 
 Ringa extensions like [react-ringa](http://www.github.com/jung-digital/react-ringa) have built-in functionality to tie in seamlessly with your favorite framework and update the smallest subset of view components necessary when a property changes. In addition, changes are batched so that if you change a property numerous times or a set of properties the associated views only get notified once per stack frame. So you can rest easy knowing your view will be updated the least number of times necessary.
+
+# Diagram Summary
+
+This diagram summarizes a standard flow with a single `RingaEvent` and a single `Controller`:
 
 ![Diagram](http://i.imgur.com/BWhTZOk.jpg "Lifecycle Diagram")
