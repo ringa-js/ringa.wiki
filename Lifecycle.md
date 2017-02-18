@@ -20,6 +20,8 @@ Ringa `Controller`s may at first seem like glorified event handlers, but they ar
 
 In addition, the `Controller` has default management for all your API errors, any Error throws, and any custom calls to either fail or cancel the event and all its associated threads. This allows for rollback of already completed executors and custom error handling.
 
+Controllers also have global injections-by-name into every single executor they run. As a result, this is one of the best places to attach your models and configuration needed throughout your executors.
+
 # Thread Execution
 
 This is the meat and potatoes of Ringa. Every `Thread` in Ringa is a collection of sequential executors. Each executor can be:
