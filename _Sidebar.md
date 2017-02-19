@@ -5,6 +5,6 @@
 * [Part 3: MV*](https://github.com/jung-digital/ringa/wiki/Why-Ringa-Part-3:-MV*)
 * [Part 4: Asynchronous Trees](https://github.com/jung-digital/ringa/wiki/Why-Ringa-Part-4:-Asynchronous-Trees)
 
-# Topics
+# Architecture / Diagrams
 
 * [Lifecycle](https://github.com/jung-digital/ringa/wiki/Lifecycle)
