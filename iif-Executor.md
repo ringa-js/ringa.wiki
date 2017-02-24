@@ -1,4 +1,4 @@
-The `iif` executor (see Iif explanation on Wikipedia) checks an injectable condition callback function and runs one of two executors based on the truthiness of the return value of the callback.
+The `iif` executor ([src](https://github.com/jung-digital/ringa/blob/develop/src/executors/IifExecutor.js) and see [Iif explanation](https://en.wikipedia.org/wiki/IIf) on Wikipedia) checks an injectable condition callback function and runs one of two executors based on the truthiness of the return value of the callback.
 
 Syntax:
 
