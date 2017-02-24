@@ -14,4 +14,4 @@
 * [Function Executor](https://github.com/jung-digital/ringa/wiki/Function-Executor)
 * [Command Executor](https://github.com/jung-digital/ringa/wiki/Command-Executor)
 * [Sleep Executor](https://github.com/jung-digital/ringa/wiki/Sleep-Executor)
-* [Parallel Executor (Array)](https://github.com/jung-digital/ringa/wiki/Sleep-Executor-(Array))
+* [Parallel Executor (Array)](https://github.com/jung-digital/ringa/wiki/Parallel-Executor-(Array))
