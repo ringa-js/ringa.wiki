@@ -5,7 +5,7 @@ The Parallel executor ([src](https://github.com/jung-digital/ringa/blob/develop/
 ```
 controller.addListener('doABunchOfThingsFast', [
   () => {console.log('I'm so busy, I'm doing 5 things at once!');},
-  [
+  [ // This second layered array indicates the contained executors are to be run at the same time
     100,
     1000,  // This one will complete last
     300,
