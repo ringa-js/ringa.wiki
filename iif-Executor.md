@@ -18,6 +18,6 @@ controller.addListener('makeARandomDecision', [
 import {iif} from 'ringa';
 
 controller.addListener('makeASlightlyLessRandomDecision', [
-  iif((someInjectedValue) => someInjectedValue < 0.5, stayHome, goOutAndParty)
+  iif((girlfriendInfluenceFactor) => girlfriendInfluenceFactor > 0.9, stayHome, goOutAndParty)
 ]);
 ```
