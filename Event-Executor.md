@@ -1,13 +1,13 @@
 The Event Executor (src) dispatches an event on the parent Controller's Bus (or DOM node) and waits for it to complete.
 
-Simple Event Executor (`string`):
+## Simple Event Executor (`string`):
 
 ```
 controller.addListener('subEvent', () => {console.log('Feeling a little triggered right now...')});
 controller.addListener('event', ['subEvent']);
 ```
 
-Advanced Event Executor:
+## Advanced Event Executor:
 
 Syntax:
 
