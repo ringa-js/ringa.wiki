@@ -11,6 +11,8 @@
 
 # Executors
 
+[`ExecutorAbstract`](https://github.com/jung-digital/ringa/wiki/Executor-Abstract)
+
 * [Function Executor](https://github.com/jung-digital/ringa/wiki/Function-Executor)
 * [Command Executor](https://github.com/jung-digital/ringa/wiki/Command-Executor)
 * [Sleep Executor](https://github.com/jung-digital/ringa/wiki/Sleep-Executor)
