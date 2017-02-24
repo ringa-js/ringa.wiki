@@ -2,7 +2,7 @@ The `iif` executor ([src](https://github.com/jung-digital/ringa/blob/develop/src
 
 Syntax:
 
-```iif(conditionCallback, truthyExecutor, falseyExecutor)```
+**```iif(conditionCallback, truthyExecutor, falseyExecutor)```**
 
 `conditionCallback` is injectable, meaning its arguments are inspected and properties are injected that are available to the current scope (`Controller` and `RingaEvent`).
 
