@@ -12,4 +12,4 @@ To get started with Ringa, we recommend reading through the 'Why Ringa?' section
 
 # Videos
 
-[Alpha Presentation](https://www.youtube.com/watch?v=olH5mI5hGm4&feature=youtu.be)
+[Alpha Presentation (Feb, 2017 in Wichita, KS)](https://www.youtube.com/watch?v=olH5mI5hGm4&feature=youtu.be)
