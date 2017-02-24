@@ -11,7 +11,7 @@
 
 # Executors
 
-[`ExecutorAbstract`](https://github.com/jung-digital/ringa/wiki/Executor-Abstract)
+All executors in Ringa extend [`ExecutorAbstract`](https://github.com/jung-digital/ringa/wiki/Executor-Abstract)
 
 * [Function Executor](https://github.com/jung-digital/ringa/wiki/Function-Executor)
 * [Command Executor](https://github.com/jung-digital/ringa/wiki/Command-Executor)
