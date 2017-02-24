@@ -36,10 +36,15 @@ Like the `function` executor, `Command` executors can return a promise and Ringa
 import {Command} from 'ringa';
 
 export default class ShowTheNews extends Command {
-  execute(news) {
+  execute(someAPI) {
     return new Promise((resolve, reject) => {
-      // Make some async call and call resolve() or reject()
+      someAPI.getTheNews().then(result => {
+        console.log(`Well, I guess there was some news today! ${result}`);
+        resolve(result);
+      }).catch(reject);
     });
   }
 }
 ```
+
+If you find yourself tempted to string Promises together in Ringa, they probably should be split into their own executors to make your code more readable and extensible.
