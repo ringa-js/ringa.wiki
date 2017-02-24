@@ -14,6 +14,8 @@ controller.addListener('makeARandomDecision', [
 ]);
 ```
 
+With an injection:
+
 ```
 import {iif} from 'ringa';
 
