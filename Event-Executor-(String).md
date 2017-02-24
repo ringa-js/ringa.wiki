@@ -9,6 +9,8 @@ controller.addListener('event', ['subEvent']);
 
 ## Advanced Event Executor:
 
+By default, a simple `string` will trigger an event and pass all details to the new event that is dispatched. However, you may want to add new properties (or override current ones) on the event, or adjust whether it is bubbling etc. To do so, you can use the `event()` wrapper provided by Ringa.
+
 Syntax:
 
 **`event(eventType, detail, bus, requireCatch = false, bubbles = true, cancellable = true, event = undefined)`**
