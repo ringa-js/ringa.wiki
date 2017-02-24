@@ -1,4 +1,4 @@
-The Event Executor ([src](https://github.com/jung-digital/ringa/blob/develop/src/executors/EventExecutor.js)) dispatches an event on the parent Controller's Bus (or DOM node) and waits for it to complete.
+The Event Executor ([src](https://github.com/jung-digital/ringa/blob/develop/src/executors/EventExecutor.js)) dispatches a `RingaEvent` on the parent Controller's Bus (or DOM node) and waits for it to complete.
 
 ## Simple Event Executor (`string`):
 
