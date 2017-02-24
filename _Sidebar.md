@@ -15,6 +15,6 @@ All executors in Ringa extend [`ExecutorAbstract`](https://github.com/jung-digit
 
 * [Function Executor](https://github.com/jung-digital/ringa/wiki/Function-Executor)
 * [Command Executor](https://github.com/jung-digital/ringa/wiki/Command-Executor)
-* [Sleep Executor](https://github.com/jung-digital/ringa/wiki/Sleep-Executor)
+* [Sleep Executor (Number)](https://github.com/jung-digital/ringa/wiki/Sleep-Executor-(Number))
 * [Parallel Executor (Array)](https://github.com/jung-digital/ringa/wiki/Parallel-Executor-(Array))
 * [iif Executor](https://github.com/jung-digital/ringa/wiki/Iif-Executor)
