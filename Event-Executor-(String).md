@@ -17,13 +17,13 @@ Syntax:
 
 **`event(eventType, detail, bus, requireCatch = false, bubbles = true, cancellable = true, event = undefined)`**
 
-*eventType*: the event type to dispatch
-*detail*: the detail Object (is shallow merged into the current event's detail)
-*bus*: the bus to dispatch on (defaults to the one the Controller is attached to)
-*requireCatch*: when true, a warning is displayed if the Event is not caught.
-*bubbles*: turns on event bubbling for the event that is dispatched.
-*cancellable*: not used yet
-*event*: if another event triggered this one (e.g. a DOM event like `'click'`) then you would provide that here.
+- *eventType*: the event type to dispatch
+- *detail*: the detail Object (is shallow merged into the current event's detail)
+- *bus*: the bus to dispatch on (defaults to the one the Controller is attached to)
+- *requireCatch*: when true, a warning is displayed if the Event is not caught.
+- *bubbles*: turns on event bubbling for the event that is dispatched.
+- *cancellable*: not used yet
+- *event*: if another event triggered this one (e.g. a DOM event like `'click'`) then you would provide that here.
 
 ```
 import {event} from 'ringa';
