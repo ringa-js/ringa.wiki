@@ -15,3 +15,4 @@
 * [Command Executor](https://github.com/jung-digital/ringa/wiki/Command-Executor)
 * [Sleep Executor](https://github.com/jung-digital/ringa/wiki/Sleep-Executor)
 * [Parallel Executor (Array)](https://github.com/jung-digital/ringa/wiki/Parallel-Executor-(Array))
+* [iif Executor](https://github.com/jung-digital/ringa/wiki/Iif-Executor)
