@@ -9,7 +9,7 @@ controller.addListener('event', ['subEvent']);
 
 ## Advanced Event Executor:
 
-By default, a simple `string` will create an `EventExecutor` that creates and dispatches a new `RingaEvent` every time it is executed. In addition, all details on the current `RingaEvent` will be passed to the new event that is dispatched.
+By default, a simple `string` will create an `EventExecutor` instance that creates and dispatches a new `RingaEvent` every time it is executed. In addition, all details on the current `RingaEvent` will be passed to the new event that is dispatched.
 
 However, you may want to add new properties (or override current ones) on the `RingaEvent::detail`, or adjust whether it is bubbling etc. To do so, you can use the `event()` wrapper provided by Ringa:
 
