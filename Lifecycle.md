@@ -31,7 +31,7 @@ This is the meat and potatoes of Ringa. Every `Thread` in Ringa is a collection 
 * **`function`**: for simple tasks
 * **`Number`**: sleep for N milliseconds
 * **`Array`**: execute a set of executors in parallel and wait for all of them to complete
-* **`string` or `dispatch(...)`**: dispatch a RingaEvent to trigger another thread and wait for it to complete
+* **`string` or `event(...)`**: dispatch a RingaEvent to trigger another thread and wait for it to complete
 * **`stop`**: debugging capability to halt the thread temporarily for console inspection
 * **`iif()`**: run one executor if a condition is truthy and another if a condition is falsey
 * **`forEach()`**: run an executor for each item in an `Array` sequentially
@@ -39,9 +39,7 @@ This is the meat and potatoes of Ringa. Every `Thread` in Ringa is a collection 
 * **`interval()`**: run an executor every N milliseconds until a condition is truthy
 * **`assign()`**: merge details into the RingaEvent detail object
 * **`spawn()`**: start an executor and do not wait for it to complete before continuing
-* More to come... like `while`
-
-Each executor is asynchronous but looks synchronous when being read to help remove the confusion of complex asynchronous code.
+* **`loop()`**: run the same executor over and over until a condition is met.
 
 # Model Update (optional)
 
