@@ -17,7 +17,7 @@ One of the biggest advantages of `Command` executors over a default `function` e
 ```
 import MyCommand from './MyCommand';
 
-export default class ShowTheNewsWithAttitude {
+export default class ShowTheNewsWithAttitude extends ShowTheNews {
   execute(news, showSomeClass /* injections */) {
     if (showSomeClass) {
       return super.execute(news);
