@@ -8,3 +8,8 @@
 # Architecture / Diagrams
 
 * [Lifecycle](https://github.com/jung-digital/ringa/wiki/Lifecycle)
+
+# Executors
+
+* [Function Executor(https://github.com/jung-digital/ringa/wiki/Function-Executor)]
+* [Command Executor(https://github.com/jung-digital/ringa/wiki/Command-Executor)]
