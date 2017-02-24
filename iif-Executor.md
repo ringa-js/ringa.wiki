@@ -13,3 +13,11 @@ controller.addListener('makeARandomDecision', [
   iif(() => Math.random() < 0.5, stayHome, goOutAndParty)
 ]);
 ```
+
+```
+import {iif} from 'ringa';
+
+controller.addListener('makeASlightlyLessRandomDecision', [
+  iif((someInjectedValue) => someInjectedValue < 0.5, stayHome, goOutAndParty)
+]);
+```
