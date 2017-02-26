@@ -1,10 +1,10 @@
 Welcome to Ringa!
 
-Ringa is a thoroughly scalable, extensible, enterprise-level control paradigm for Javascript applications. It manages your complex asynchronous processes and program structure with relative ease, making managing large teams and large projects a breeze.
+Ringa is a Javascript state and action framework designed with no global model, no global controllers, the simplicity of proven dependency injection, and asynchronous action trees.
 
-To get started with Ringa, we recommend reading through the 'Why Ringa?' section in the right navbar.
+To get started with Ringa, we recommend you browser through the [demo code](http://www.github.com/jung-digital/ringa-example-react) starting with the `src/global/AppController.js` class. More detailed use cases will be coming soon demonstrating the features!
 
-**Ringa is in pre-release and initial version should be released by end of February 2017, all opinions and bug reporting would be appreciated!**
+**Ringa is in pre-release and initial version should be released by end of March 2017, all opinions and bug reporting would be appreciated!**
 
 # Live Demo!
 
